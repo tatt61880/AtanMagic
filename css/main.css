@@ -2,9 +2,9 @@
 
 :root {
   font-family: system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
   color: #182b49;
   background-color: #ccffff;
-  font-synthesis: none;
 }
 
 * {
