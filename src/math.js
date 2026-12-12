@@ -40,26 +40,17 @@
             throw new Error('分数の形式が正しくありません。');
           }
           const [numer, denom] = value.split('/').map(Number);
-          if (
-            !Number.isInteger(numer) ||
-            !Number.isInteger(denom) ||
-            numer <= 0 ||
-            numer >= denom ||
-            gcd(numer, denom) !== 1
-          ) {
+          if (!Number.isInteger(numer) || !Number.isInteger(denom) || numer <= 0 || numer >= denom || gcd(numer, denom) !== 1) {
             throw new Error('既約真分数ではない値が含まれています。');
           }
           return { numer, denom, x, y, angle: Math.atan(numer / denom) };
-        })
+        }),
       );
     if (rows.length !== 16 || rows.some((row) => row.length !== 16)) {
       throw new Error('魔方陣の大きさが16×16ではありません。');
     }
     const numbers = rows.flat().flatMap(({ numer, denom }) => [numer, denom]);
-    if (
-      new Set(numbers).size !== 512 ||
-      numbers.some((n) => n < 1 || n > 512)
-    ) {
+    if (new Set(numbers).size !== 512 || numbers.some((n) => n < 1 || n > 512)) {
       throw new Error('1～512が重複なく使われていません。');
     }
     return rows;

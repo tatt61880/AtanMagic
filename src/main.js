@@ -3,16 +3,7 @@
 
   const { dataStr, parseData, createLines, sumAngles } = window.AtanMagicMath;
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const colors = [
-    '#eddbff',
-    '#dbdbff',
-    '#dbedff',
-    '#dbffff',
-    '#dbffed',
-    '#dbffdb',
-    '#edffdb',
-    '#ffffdb',
-  ];
+  const colors = ['#eddbff', '#dbdbff', '#dbedff', '#dbffff', '#dbffed', '#dbffdb', '#edffdb', '#ffffdb'];
   const cells = [];
   const elems = {};
   const state = { line: 0, step: 0, elapsed: 0, speed: 2, playing: false };
@@ -54,11 +45,7 @@
 
     const rows = parseData(dataStr);
     lines = createLines(rows);
-    if (
-      lines.some(
-        ({ fractions }) => Math.abs(sumAngles(fractions) - 2 * Math.PI) > 1e-12
-      )
-    ) {
+    if (lines.some(({ fractions }) => Math.abs(sumAngles(fractions) - 2 * Math.PI) > 1e-12)) {
       throw new Error('角度の和が2πと一致しない列があります。');
     }
     elems['validation-info'].textContent =
@@ -70,23 +57,15 @@
       elems['line-select'].appendChild(option);
     }
     buildBoard(rows);
-    elems['line-select'].addEventListener('change', () =>
-      selectLine(Number(elems['line-select'].value))
-    );
+    elems['line-select'].addEventListener('change', () => selectLine(Number(elems['line-select'].value)));
     elems['first-line'].addEventListener('click', () => selectLine(0));
-    elems['previous-line'].addEventListener('click', () =>
-      selectLine(state.line - 1)
-    );
-    elems['next-line'].addEventListener('click', () =>
-      selectLine(state.line + 1)
-    );
+    elems['previous-line'].addEventListener('click', () => selectLine(state.line - 1));
+    elems['next-line'].addEventListener('click', () => selectLine(state.line + 1));
     elems.buttonPlay.addEventListener('click', togglePlaying);
     elems.buttonReset.addEventListener('click', () => seek(0));
     elems['step-back'].addEventListener('click', () => seek(state.step - 1));
     elems['step-forward'].addEventListener('click', () => seek(state.step + 1));
-    elems.progress.addEventListener('input', () =>
-      seek(Number(elems.progress.value))
-    );
+    elems.progress.addEventListener('input', () => seek(Number(elems.progress.value)));
     elems.buttonSpeedDown.addEventListener('click', () => changeSpeed(-1));
     elems.buttonSpeedUp.addEventListener('click', () => changeSpeed(1));
     elems['options-colorful'].addEventListener('change', render);
@@ -108,8 +87,7 @@
 
   function svg(tag, attributes = {}, text) {
     const element = document.createElementNS(SVG_NS, tag);
-    for (const [key, value] of Object.entries(attributes))
-      element.setAttribute(key, value);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
     if (text !== undefined) element.textContent = text;
     return element;
   }
@@ -126,8 +104,8 @@
             'font-size': 10,
             fill: '#576684',
           },
-          i + 1
-        )
+          i + 1,
+        ),
       );
       elems['board-cells'].appendChild(
         svg(
@@ -139,16 +117,14 @@
             'font-size': 10,
             fill: '#576684',
           },
-          i + 1
-        )
+          i + 1,
+        ),
       );
     }
     for (const fraction of rows.flat()) {
       const { x, y, numer, denom } = fraction;
       const group = svg('g');
-      group.appendChild(
-        svg('title', {}, `${y + 1}行${x + 1}列：${numer}/${denom}`)
-      );
+      group.appendChild(svg('title', {}, `${y + 1}行${x + 1}列：${numer}/${denom}`));
       const box = svg('rect', {
         x: 28 + x * 30,
         y: 28 + y * 30,
@@ -167,7 +143,7 @@
           y2: 43 + y * 30,
           stroke: '#182b49',
           'stroke-width': 0.6,
-        })
+        }),
       );
       const numerator = svg(
         'text',
@@ -177,7 +153,7 @@
           'text-anchor': 'middle',
           'font-size': 10,
         },
-        numer
+        numer,
       );
       const denominator = svg(
         'text',
@@ -187,7 +163,7 @@
           'text-anchor': 'middle',
           'font-size': 10,
         },
-        denom
+        denom,
       );
       group.append(numerator, denominator);
       const outline = svg('rect', {
@@ -259,10 +235,7 @@
       cell.outline.setAttribute('visibility', 'visible');
       if (i < state.step) {
         const triangle = createTriangle(fraction, fixedColor(i));
-        triangle.group.setAttribute(
-          'transform',
-          `rotate(${(-angle * 180) / Math.PI} 260 260)`
-        );
+        triangle.group.setAttribute('transform', `rotate(${(-angle * 180) / Math.PI} 260 260)`);
         triangle.labels.setAttribute('display', 'none');
         cell.box.setAttribute('fill', fixedColor(i));
         angle += fraction.angle;
@@ -278,10 +251,7 @@
     elems['pi-total'].textContent = `${(angle / Math.PI).toFixed(6)} π rad`;
     elems['step-count'].textContent = `${state.step} / 16`;
     elems.progress.value = state.step;
-    elems.progress.setAttribute(
-      'aria-valuetext',
-      `${state.step}個、角度の合計 ${degrees(angle)}`
-    );
+    elems.progress.setAttribute('aria-valuetext', `${state.step}個、角度の合計 ${degrees(angle)}`);
     elems['step-back'].disabled = state.step === 0;
     elems['step-forward'].disabled = state.step === 16;
     for (const [i, row] of [...elems['fraction-list'].children].entries()) {
@@ -295,8 +265,7 @@
 
   function keepActiveCellVisible() {
     const fraction = lines[state.line].fractions[Math.min(state.step, 15)];
-    const cell =
-      cells[fraction.y * 16 + fraction.x].box.getBoundingClientRect();
+    const cell = cells[fraction.y * 16 + fraction.x].box.getBoundingClientRect();
     const container = document.querySelector('.board-scroll');
     const viewport = container.getBoundingClientRect();
     if (cell.left < viewport.left + 8) {
@@ -316,7 +285,7 @@
         fill: color,
         stroke: '#33475b',
         'stroke-width': 1,
-      })
+      }),
     );
     const labels = svg('g', {
       'font-size': 15,
@@ -332,7 +301,7 @@
         'text-anchor': 'start',
         'dominant-baseline': 'middle',
       },
-      fraction.numer
+      fraction.numer,
     );
     const edge = svg('line', { stroke: '#bc2539', 'stroke-width': 3 });
     labels.append(denom, numer, edge);
@@ -355,42 +324,19 @@
     if (phase !== previousPhase) {
       previousPhase = phase;
       if (!active) {
-        elems['phase-info'].textContent = state.playing
-          ? '1周完成！ 次の並びへ進みます'
-          : '16個で1周完成（360°）';
+        elems['phase-info'].textContent = state.playing ? '1周完成！ 次の並びへ進みます' : '16個で1周完成（360°）';
         return;
       }
       const { fraction, cell } = active;
       const red = '#bc2539';
       const normal = '#182b49';
-      active.denom.setAttribute(
-        'fill',
-        phase === 'denom' || phase === 'omit' ? red : normal
-      );
-      active.numer.setAttribute(
-        'fill',
-        phase === 'numer' || phase === 'omit' ? red : normal
-      );
-      cell.denominator.setAttribute(
-        'fill',
-        phase === 'denom' || phase === 'omit' ? red : normal
-      );
-      cell.numerator.setAttribute(
-        'fill',
-        phase === 'numer' || phase === 'omit' ? red : normal
-      );
-      cell.denominator.setAttribute(
-        'font-weight',
-        phase === 'denom' || phase === 'omit' ? 'bold' : 'normal'
-      );
-      cell.numerator.setAttribute(
-        'font-weight',
-        phase === 'numer' || phase === 'omit' ? 'bold' : 'normal'
-      );
-      active.edge.setAttribute(
-        'display',
-        phase === 'denom' || phase === 'numer' ? 'inline' : 'none'
-      );
+      active.denom.setAttribute('fill', phase === 'denom' || phase === 'omit' ? red : normal);
+      active.numer.setAttribute('fill', phase === 'numer' || phase === 'omit' ? red : normal);
+      cell.denominator.setAttribute('fill', phase === 'denom' || phase === 'omit' ? red : normal);
+      cell.numerator.setAttribute('fill', phase === 'numer' || phase === 'omit' ? red : normal);
+      cell.denominator.setAttribute('font-weight', phase === 'denom' || phase === 'omit' ? 'bold' : 'normal');
+      cell.numerator.setAttribute('font-weight', phase === 'numer' || phase === 'omit' ? 'bold' : 'normal');
+      active.edge.setAttribute('display', phase === 'denom' || phase === 'numer' ? 'inline' : 'none');
       active.edge.setAttribute('x1', phase === 'denom' ? 260 : active.x);
       active.edge.setAttribute('y1', phase === 'denom' ? 260 : active.y);
       active.edge.setAttribute('x2', active.x);
@@ -399,39 +345,18 @@
         denom: `横の辺（分母）${fraction.denom}`,
         numer: `縦の辺（分子）${fraction.numer}`,
         rotate: '三角形を回転して並べる',
-        omit: `${fraction.numer}/${fraction.denom} → ${degrees(
-          fraction.angle
-        )}`,
+        omit: `${fraction.numer}/${fraction.denom} → ${degrees(fraction.angle)}`,
       }[phase];
       elems['phase-info'].textContent = `${state.step + 1}個目：${description}`;
     }
     if (!active) return;
-    const rotation =
-      phase === 'omit'
-        ? 1
-        : phase === 'rotate'
-          ? Math.min(1, state.elapsed - 2)
-          : 0;
-    active.group.setAttribute(
-      'transform',
-      `rotate(${((-active.angle * 180) / Math.PI) * rotation} 260 260)`
-    );
+    const rotation = phase === 'omit' ? 1 : phase === 'rotate' ? Math.min(1, state.elapsed - 2) : 0;
+    active.group.setAttribute('transform', `rotate(${((-active.angle * 180) / Math.PI) * rotation} 260 260)`);
   }
 
   function updatePlayButton() {
-    elems.buttonPlay.textContent = state.playing
-      ? 'Ⅱ 一時停止'
-      : state.step === 16
-        ? '▶ もう一度'
-        : '▶ 再生';
-    elems.buttonPlay.setAttribute(
-      'aria-label',
-      state.playing
-        ? '一時停止'
-        : state.step === 16
-          ? '選択中の並びをもう一度再生'
-          : '再生'
-    );
+    elems.buttonPlay.textContent = state.playing ? 'Ⅱ 一時停止' : state.step === 16 ? '▶ もう一度' : '▶ 再生';
+    elems.buttonPlay.setAttribute('aria-label', state.playing ? '一時停止' : state.step === 16 ? '選択中の並びをもう一度再生' : '再生');
   }
 
   function pause() {
@@ -463,12 +388,9 @@
   function tick(timestamp) {
     frameId = null;
     if (!state.playing) return;
-    if (lastTime !== null)
-      state.elapsed +=
-        Math.min(timestamp - lastTime, 100) / 2 ** (11 - state.speed);
+    if (lastTime !== null) state.elapsed += Math.min(timestamp - lastTime, 100) / 2 ** (11 - state.speed);
     lastTime = timestamp;
-    const duration =
-      state.step === 16 ? 2 : elems['options-omit'].checked ? 1 : 3;
+    const duration = state.step === 16 ? 2 : elems['options-omit'].checked ? 1 : 3;
     if (state.elapsed >= duration) {
       state.elapsed = 0;
       if (state.step === 16) {
@@ -478,10 +400,7 @@
       } else {
         state.step++;
       }
-      if (
-        state.step === 16 &&
-        (!elems['options-auto'].checked || state.line === lines.length - 1)
-      ) {
+      if (state.step === 16 && (!elems['options-auto'].checked || state.line === lines.length - 1)) {
         state.playing = false;
         lastTime = null;
       }
@@ -520,21 +439,8 @@
   }
 
   function keydown(event) {
-    if (
-      event.repeat ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.altKey ||
-      event.isComposing ||
-      event.target.isContentEditable
-    )
-      return;
-    if (
-      event.target.closest(
-        'input, select, textarea, button, a, summary, .board-scroll, [role="textbox"]'
-      )
-    )
-      return;
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.target.isContentEditable) return;
+    if (event.target.closest('input, select, textarea, button, a, summary, .board-scroll, [role="textbox"]')) return;
     let action;
     if (event.shiftKey) {
       if (event.key === 'ArrowDown') action = () => changeSpeed(-1);
@@ -557,8 +463,7 @@
     const message = document.getElementById('error-message');
     message.textContent = `読み込みに失敗しました。${error.message}`;
     message.hidden = false;
-    for (const element of document.querySelectorAll('button, select, input'))
-      element.disabled = true;
+    for (const element of document.querySelectorAll('button, select, input')) element.disabled = true;
     console.error(error);
   }
 })();
