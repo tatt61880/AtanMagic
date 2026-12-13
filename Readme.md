@@ -26,7 +26,7 @@ TokusiNさんの16×16の魔方陣では、横16行・縦16列・対角線2本�
 [index.html](index.html) をブラウザで開くと動作します。
 魔方陣のデータと角度の計算は [src/math.js](src/math.js)、SVGの描画と再生は [src/main.js](src/main.js) にあります。
 
-```sh
+```
 npm ci
 npm run lint
 npm test
