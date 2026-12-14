@@ -76,6 +76,20 @@
     elems['options-auto'].addEventListener('change', () => {
       if (!elems['options-auto'].checked && state.step === 16) pause();
     });
+    // フォームの復元は pageshow の直後まで続く場合がある。
+    window.addEventListener('pageshow', () => {
+      requestAnimationFrame(() => {
+        if (state.playing) return;
+        const line = elems['line-select'].selectedIndex;
+        if (line < 0) return;
+        const step = Number(elems.progress.value);
+        if (state.line !== line || state.step !== step) state.elapsed = 0;
+        state.line = line;
+        state.step = step;
+        updateLine();
+        render();
+      });
+    });
     document.addEventListener('keydown', keydown);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) pause();
