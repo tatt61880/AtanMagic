@@ -57,6 +57,12 @@
       elems['line-select'].appendChild(option);
     }
     buildBoard(rows);
+    const board = document.querySelector('.board-scroll');
+    const scrollNote = document.querySelector('.scroll-note');
+    new ResizeObserver(() => {
+      scrollNote.hidden = board.scrollWidth <= board.clientWidth;
+      keepActiveCellVisible();
+    }).observe(board);
     elems['line-select'].addEventListener('change', () => selectLine(Number(elems['line-select'].value)));
     elems['first-line'].addEventListener('click', () => selectLine(0));
     elems['previous-line'].addEventListener('click', () => selectLine(state.line - 1));

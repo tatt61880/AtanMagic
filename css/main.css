@@ -168,10 +168,6 @@ svg {
   text-align: center;
 }
 
-.scroll-note {
-  display: none;
-}
-
 .guide-circle {
   fill: none;
   stroke: #e0e6ee;
@@ -399,10 +395,6 @@ button:where(:hover):not(:disabled) {
 }
 
 @media (width <= 760px) {
-  .scroll-note {
-    display: inline;
-  }
-
   #contents {
     padding: 0 12px;
   }
