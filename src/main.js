@@ -50,8 +50,7 @@
     if (lines.some(({ fractions }) => Math.abs(sumAngles(fractions) - 2 * Math.PI) > 1e-12)) {
       throw new Error('角度の和が2πと一致しない列があります。');
     }
-    elems['validation-info'].textContent =
-      '数値確認：横16行・縦16列・対角線2本のすべてで約360°。表示と確認には浮動小数点計算を使っています。';
+    elems['validation-info'].textContent = '角度の合計はどの並びでもちょうど1周です。画面の角度は小数第6位までの概算です。';
     for (const [i, line] of lines.entries()) {
       const option = document.createElement('option');
       option.value = i;
