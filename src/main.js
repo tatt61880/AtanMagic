@@ -467,7 +467,7 @@
   }
 
   function keydown(event) {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.target.isContentEditable) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.target.isContentEditable) return;
     if (event.target.closest('input, select, textarea, button, a, summary, .board-scroll, [role="textbox"]')) return;
     let action;
     if (event.shiftKey) {
@@ -481,7 +481,7 @@
     }
     if (action) {
       event.preventDefault();
-      action();
+      if (!event.repeat) action();
     }
   }
 
