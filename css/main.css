@@ -469,11 +469,18 @@ button:where(:hover):not(:disabled) {
     min-width: 0;
     padding: 8px 4px;
     font-size: 0.8125rem;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   .playback-controls .reset-button {
     grid-column: span 3;
+  }
+
+  @container (width < 16em) {
+    .playback-controls button,
+    .playback-controls .reset-button {
+      grid-column: 1 / -1;
+    }
   }
 
   .settings {
