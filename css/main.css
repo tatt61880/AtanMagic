@@ -7,6 +7,7 @@
     sans-serif;
   font-synthesis: none;
   color: #182b49;
+  scroll-padding-top: var(--header-height, 42px);
   background-color: #edf4fb;
 }
 
@@ -72,28 +73,54 @@ p {
   background-color: #ffffff;
 }
 
-header {
-  padding: 23px 0 10px;
-  text-align: center;
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  align-items: center;
+  padding: 1px;
+  margin-inline: -24px;
+  background-color: #c0cbff;
+}
+
+.page-header img {
+  background-color: #ffffff;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(1.2rem, 3.8vw, 1.8rem);
+  font-size: clamp(1rem, calc((100vw - 140px) / 12), 1.3rem);
+  line-height: 1.3;
   color: #000055;
+  overflow-wrap: anywhere;
+}
+
+#page-title {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+}
+
+#page-title:focus-visible {
+  outline-offset: -2px;
 }
 
 #version-info {
-  display: inline-block;
   font-size: 0.75rem;
-  font-weight: normal;
-  color: #576684;
+  font-weight: bold;
+  color: #354e85;
   white-space: nowrap;
 }
 
 .intro {
-  margin: 9px 0;
+  margin: 12px 0 18px;
   color: #4d5d73;
+  text-align: center;
 }
 
 .line-controls,
@@ -419,8 +446,8 @@ button:where(:hover):not(:disabled) {
     padding: 0 12px;
   }
 
-  header {
-    padding-top: 18px;
+  .page-header {
+    margin-inline: -12px;
   }
 
   .intro {
