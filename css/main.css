@@ -425,9 +425,104 @@ kbd {
 }
 
 footer {
-  padding: 20px 0;
-  font-size: 0.85rem;
-  text-align: center;
+  margin-inline: -24px;
+}
+
+#author-heading {
+  padding: 8px 12px;
+  margin: 18px 0 0;
+  font-size: 1.15rem;
+  color: #000055;
+  background-color: #e8edff;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.375em 1em;
+  align-items: center;
+  padding: 10px 16px;
+  background-color: #ffffff;
+}
+
+.profile-icon {
+  grid-row: span 2;
+}
+
+.profile-name {
+  margin: 0;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.profile-links {
+  padding: 0;
+  margin: 0;
+  line-height: 1.5;
+  list-style: none;
+}
+
+/* 2つ目以降のリンクは、折り返してもアカウント名の左端にそろえる。 */
+.profile-links li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.8em;
+  align-items: center;
+  padding-inline-start: 2em;
+}
+
+.profile-links .account {
+  gap: 0;
+  max-width: calc(100% + 2em);
+  min-height: 2.25em;
+  margin-inline-start: -2em;
+}
+
+.profile-links .account::after {
+  margin-inline-start: 0.2em;
+}
+
+.profile-links :where(img) {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 1em;
+  object-fit: contain;
+}
+
+.profile-links a {
+  display: inline-flex;
+  gap: 0.2em;
+  align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.profile-links a[target='_blank']::after {
+  content: '↗';
+}
+
+@supports (mask: none) {
+  .profile-links a[target='_blank']::after {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    content: '';
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.5 9v5.5h-11v-11H7m0 5.5 7.5-7.5m-5.5 0h5.5V7' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+@media (width <= 42em) {
+  .profile-icon {
+    grid-row: auto;
+    justify-self: end;
+  }
+
+  .profile-links {
+    grid-column: 1 / -1;
+  }
 }
 
 .notice {
@@ -446,7 +541,8 @@ button:where(:hover):not(:disabled) {
     padding: 0 12px;
   }
 
-  .page-header {
+  .page-header,
+  footer {
     margin-inline: -12px;
   }
 

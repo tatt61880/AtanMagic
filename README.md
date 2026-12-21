@@ -36,3 +36,7 @@ npm test
 [テスト](tests/math.test.cjs) では、分子と分母に1〜512を1回ずつ使い、各分数が既約真分数になっていることを確認します。
 
 画面の角度は浮動小数点で計算します。テストではさらに、分数 `a/b` に対応する複素数 `b + ai` を順に掛け、積が原点の周りをちょうど1周して正の実軸に戻ることを、全34本について整数演算で確かめます。
+
+## 作者欄のロゴ
+
+[X](https://about.x.com/ja/who-we-are/brand-toolkit)、[Bluesky](https://bsky.social/about/support/icons)、[GitHub](https://brand.github.com/foundations/logo) のロゴの権利は各社に帰属します。
