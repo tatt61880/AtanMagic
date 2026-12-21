@@ -4,8 +4,8 @@
   const { dataStr, parseData, createLines, sumAngles } = window.AtanMagicMath;
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const colors = ['#eddbff', '#dbdbff', '#dbedff', '#dbffff', '#dbffed', '#dbffdb', '#edffdb', '#ffffdb'];
-  // 回転省略時も速い段階を区別し、60 Hz の画面で各三角形を見せる。
-  const omitIntervals = [1024, 512, 256, 128, 90, 64, 45, 32, 23];
+  // 1段階（回転省略時は三角形1個）にかける時間。単位はミリ秒。
+  const intervals = [1024, 512, 256, 128, 90, 64, 45, 32, 23];
   const cells = [];
   const elems = {};
   const state = { line: 0, step: 0, elapsed: 0, speed: 2, playing: false };
@@ -410,8 +410,11 @@
     frameId = null;
     if (!state.playing) return;
     const omit = elems['options-omit'].checked;
-    const interval = omit ? omitIntervals[state.speed - 1] : 2 ** (11 - state.speed);
-    if (lastTime !== null) state.elapsed += Math.min(timestamp - lastTime, 100) / interval;
+    if (lastTime !== null) {
+      const delta = Math.min(timestamp - lastTime, 100) / intervals[state.speed - 1];
+      // 描画が遅れても分母・分子を飛ばさず、回転の途中も少なくとも1フレーム描く。
+      state.elapsed += omit ? delta : Math.min(delta, 0.75);
+    }
     lastTime = timestamp;
     const duration = state.step === 16 ? 2 : omit ? 1 : 3;
     if (state.elapsed >= duration) {
