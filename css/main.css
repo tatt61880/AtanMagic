@@ -190,8 +190,11 @@ svg {
 }
 
 #angle-total {
+  display: inline-block;
+  min-width: 10.5ch;
   font-size: 1.25rem;
   color: #000055;
+  text-align: right;
 }
 
 #pi-total {
@@ -202,6 +205,7 @@ svg {
 .playback-panel {
   padding: 20px;
   margin-top: 18px;
+  container-type: inline-size;
   background-color: #f3f6ff;
   border: 1px solid #c8d2e6;
   border-radius: 12px;
@@ -217,14 +221,29 @@ svg {
 }
 
 #step-count {
+  display: inline-block;
+  min-width: 6ch;
   margin-left: 8px;
   font-variant-numeric: tabular-nums;
 }
 
 #phase-info {
-  min-height: 1.5em;
   font-size: 0.9rem;
+  line-height: 1.5;
   color: #435679;
+}
+
+/* 説明が切り替わっても、その下の操作ボタンを動かさない。 */
+@container (width < 28em) {
+  #phase-info {
+    flex-basis: 100%;
+  }
+}
+
+@container (width < 16em) {
+  #phase-info {
+    min-height: 3em;
+  }
 }
 
 #progress {
@@ -239,6 +258,7 @@ svg {
 }
 
 .playback-controls .play-button {
+  flex-basis: calc(6em + 30px);
   color: #164e2b;
   background-color: #bcf0cb;
   border-color: #68ad80;
