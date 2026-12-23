@@ -23,12 +23,15 @@
     <script defer src="./src/header.js"></script>
     <script defer src="./src/math.js"></script>
     <script defer src="./src/main.js"></script>
+    <script defer src="./src/icons.js"></script>
   </head>
 
   <body>
     <main id="contents">
       <header class="page-header">
-        <img src="./images/apple-touch-icon.png?2026.05.01" width="40" height="40" alt="">
+        <button type="button" class="header-icon" aria-label="16個の三角形で1周するアニメーションを再生" aria-haspopup="dialog" disabled>
+          <img src="./images/apple-touch-icon.png?2026.05.01" width="40" height="40" alt="">
+        </button>
         <h1><a id="page-title">AtanMagicの性質の図示</a></h1>
         <span id="version-info">v2026.11.01</span>
       </header>
@@ -296,5 +299,8 @@
         </div>
       </footer>
     </main>
+    <dialog id="icon-animation" aria-label="選んだ並びの16個の三角形が順に開き、最後の辺と最初の辺の向きがそろう">
+      <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
+    </dialog>
   </body>
 </html>
