@@ -111,9 +111,9 @@ h1 {
 }
 
 #version-info {
-  font-size: 0.75rem;
-  font-weight: bold;
-  color: #354e85;
+  font-size: 0.9rem;
+  font-weight: normal;
+  color: #000055;
   white-space: nowrap;
 }
 

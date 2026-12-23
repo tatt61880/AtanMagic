@@ -37,6 +37,8 @@ npm test
 
 画面の角度は浮動小数点で計算します。テストではさらに、分数 `a/b` に対応する複素数 `b + ai` を順に掛け、積が原点の周りをちょうど1周して正の実軸に戻ることを、全34本について整数演算で確かめます。
 
+公開版のヘッダーには、配信用のHTMLを生成した日付を日本時間で表示します。ローカル版は `LOCAL` と表示します。
+
 ## 作者欄のロゴ
 
 [X](https://about.x.com/ja/who-we-are/brand-toolkit)、[Bluesky](https://bsky.social/about/support/icons)、[GitHub](https://brand.github.com/foundations/logo) のロゴの権利は各社に帰属します。
