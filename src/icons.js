@@ -121,8 +121,6 @@
   function drawFan(t) {
     ctx.translate(0, -14);
     const phase = Math.max(0, (t - 0.48) / 0.2);
-    const finished = phase >= 16;
-    const ink = finished ? '#087761' : '#2354af';
     let angle = 0;
     let current = 0;
     ctx.lineJoin = 'round';
@@ -158,24 +156,29 @@
       angle += f.angle;
       current += arc;
     }
+    drawAngle(phase, current, 158, 0);
+    dot(0, 0, 3.5, '#263969');
+  }
+
+  function drawAngle(phase, total, radius, start) {
     const count = Math.min(16, Math.floor(phase));
-    if (finished) current = tau;
+    const finished = count === 16;
+    const current = finished ? tau : total;
+    const ink = finished ? '#087761' : '#2354af';
     ctx.strokeStyle = ink;
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.arc(0, 0, 158, 0, -current, true);
+    ctx.arc(0, 0, radius, 0, -current, true);
     ctx.stroke();
     ctx.save();
     ctx.rotate(-current);
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(158, 0);
+    ctx.moveTo(start, 0);
+    ctx.lineTo(radius, 0);
     ctx.stroke();
-    dot(158, 0, 6, ink);
+    dot(radius, 0, 6, ink);
     ctx.restore();
-    dot(0, 0, 3.5, '#263969');
-
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = 'bold 18px sans-serif';
@@ -188,4 +191,85 @@
   }
 
   bind('.header-icon', { size: 364, duration: 5.34, still: 4.1, label: stage.getAttribute('aria-label'), draw: drawFan });
+
+  // 400pxの原画から緑の子を除いた部分を切り抜く。
+  const lower = new Path2D(
+    'M131 43L291 45V100H255V129H264L270 146L350 150V245L287 258V267L314 352L304 349V365L275 376V367' +
+      'L261 371V380L230 390V380L215 385L188 377L183 397L150 391L156 368L142 361V289L129 292L56 275V164L174 153V103H131Z',
+  );
+  // 拡大しても輪郭がぼやけないよう、緑の子は原画と同じ座標で描く。
+  const green = [
+    ['#00bb00', new Path2D('M169 -21L258 -19V14L238 13V43H192V12H169Z')],
+    ['#058700', new Path2D('M169 -21L191 -20V12H169ZM192 12H204V43H192Z')],
+    ['#939044', new Path2D('M238 18L245 43H238Z')],
+    ['#fffd99', new Path2D('M210 14H216L206 43H199Z')],
+    ['#baba55', new Path2D('M218 31H227V43H218ZM232 30L240 31V43H232Z')],
+  ];
+  const smile = new Path2D('M222 3Q226 8 230 3');
+
+  function drawAuthor(t, image) {
+    const lift = ease((Math.min(t, 6.52 - t) - 0.54) / 0.7);
+    const phase = Math.max(0, (t - 1.32) / 0.225);
+    const startX = 9.1 * (1 - lift);
+    const startY = -129.3 + 115.3 * lift;
+    if (lift < 1) {
+      ctx.save();
+      ctx.globalAlpha *= 1 - lift;
+      ctx.translate(-140, -137 + lift * 340);
+      ctx.scale(0.7, 0.7);
+      ctx.clip(lower);
+      ctx.drawImage(image, 0, 0);
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.translate(0, -14);
+    ctx.globalAlpha *= lift;
+    let angle = 0;
+    let current = 0;
+    for (const [i, f] of line.fractions.entries()) {
+      const next = angle + f.angle;
+      ctx.beginPath();
+      ctx.arc(0, 0, 146, -angle, -next, true);
+      ctx.strokeStyle = colors[i % 8];
+      ctx.lineWidth = 24;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(134 * Math.cos(angle), -134 * Math.sin(angle));
+      ctx.lineTo(158 * Math.cos(angle), -158 * Math.sin(angle));
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      current += f.angle * ease(phase - i);
+      angle = next;
+    }
+    drawAngle(phase, current, 161, 112);
+    ctx.restore();
+
+    ctx.translate(startX, startY);
+    ctx.rotate(phase < 16 ? -current : 0);
+    const zoom = 0.7 + 1.25 * lift;
+    ctx.scale(zoom, zoom);
+    ctx.translate(-213, -11);
+    ctx.strokeStyle = '#004800';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 0.75;
+    for (const [color, path] of green) {
+      ctx.fillStyle = color;
+      ctx.fill(path);
+      ctx.stroke(path);
+    }
+    ctx.fillStyle = '#004800';
+    ctx.fillRect(202, -12, 4, 10);
+    ctx.fillRect(241, -11, 4, 10);
+    ctx.lineWidth = 1.8;
+    ctx.stroke(smile);
+  }
+
+  bind('.profile-icon', {
+    size: 280,
+    duration: 6.52,
+    still: 5.1,
+    label: '頭上の緑のTが、選択した16個の角度で順に回転して1周する',
+    draw: drawAuthor,
+  });
 })();
