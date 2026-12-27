@@ -528,6 +528,13 @@ footer {
   object-fit: contain;
 }
 
+@media (forced-colors: active) {
+  .profile-links img {
+    forced-color-adjust: none;
+    background-color: #ffffff;
+  }
+}
+
 a[target='_blank'] {
   display: inline-flex;
   gap: 0.2em;
