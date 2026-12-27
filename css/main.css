@@ -528,7 +528,7 @@ footer {
   object-fit: contain;
 }
 
-.profile-links a {
+a[target='_blank'] {
   display: inline-flex;
   gap: 0.2em;
   align-items: center;
@@ -536,12 +536,12 @@ footer {
   overflow-wrap: anywhere;
 }
 
-.profile-links a[target='_blank']::after {
+a[target='_blank']::after {
   content: '↗';
 }
 
 @supports (mask: none) {
-  .profile-links a[target='_blank']::after {
+  a[target='_blank']::after {
     flex: none;
     width: 1em;
     height: 1em;
