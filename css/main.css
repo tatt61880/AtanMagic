@@ -86,6 +86,16 @@ p {
   background-color: #c0cbff;
 }
 
+.page-header:has(#page-title[href])::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+  content: '';
+  border-top: 1px solid white;
+}
+
 .page-header img {
   background-color: #ffffff;
 }
