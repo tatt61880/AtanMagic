@@ -17,8 +17,8 @@ TokusiNさんの16×16の魔方陣では、横16行・縦16列・対角線2本�
 
 魔方陣のデータはTokusiNさんが公開されたものです。
 
-- [元の投稿](https://twitter.com/toku51n/status/1533401499983749121)
-- [関連する投稿](https://twitter.com/toku51n/status/1533631580450615297)
+- [元の投稿](https://x.com/toku51n/status/1533401499983749121)
+- [関連する投稿](https://x.com/toku51n/status/1533631580450615297)
 - [公開されている生データ](https://github.com/TokusiN/AtanMagic/blob/main/data.txt)
 
 ## 開発と確認
