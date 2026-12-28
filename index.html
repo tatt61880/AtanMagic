@@ -1,309 +1,235 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AtanMagicの性質の図示</title>
-    <meta
-      name="description"
-      content="TokusiNさんのAtanMagic。分数から作る直角三角形で、縦横斜めの角度の和が360度になる性質を図示します。"
-   >
-    <meta property="og:title" content="AtanMagicの性質の図示">
-    <meta
-      property="og:description"
-      content="魔方陣の縦横斜め、どの16個を選んでも角度の和は360度。三角形を並べて確かめてみましょう。"
-   >
-    <link rel="icon" type="image/png" href="./images/favicon.png?2026.05.01">
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="./images/apple-touch-icon.png?2026.05.01"
-   >
-    <link rel="stylesheet" href="./css/main.css">
-    <script defer src="./src/header.js"></script>
-    <script defer src="./src/version.js"></script>
-    <script defer src="./src/math.js"></script>
-    <script defer src="./src/main.js"></script>
-    <script defer src="./src/icons.js"></script>
-  </head>
 
-  <body>
-    <main id="contents">
-      <header class="page-header">
-        <button type="button" class="header-icon" aria-label="16個の三角形で1周するアニメーションを再生" aria-haspopup="dialog" disabled>
-          <img src="./images/apple-touch-icon.png?2026.05.01" width="40" height="40" alt="">
-        </button>
-        <h1><a id="page-title">AtanMagicの性質の図示</a></h1>
-        <span id="version-info">LOCAL</span>
-      </header>
-      <p class="intro">分数を三角形に。16個の角度を足すと、ちょうど1周。</p>
-      <noscript
-        ><p class="notice">
-          このツールを使うには、JavaScriptを有効にしてください。
-        </p></noscript
-      >
-      <p id="error-message" class="notice" role="alert" hidden></p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AtanMagicの性質の図示</title>
+  <meta name="description" content="TokusiNさんのAtanMagic。分数から作る直角三角形で、縦横斜めの角度の和が360度になる性質を図示します。">
+  <meta property="og:title" content="AtanMagicの性質の図示">
+  <meta property="og:description" content="魔方陣の縦横斜め、どの16個を選んでも角度の和は360度。三角形を並べて確かめてみましょう。">
+  <link rel="icon" type="image/png" href="./images/favicon.png?2026.05.01">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png?2026.05.01">
+  <link rel="stylesheet" href="./css/main.css">
+  <script defer src="./src/header.js"></script>
+  <script defer src="./src/version.js"></script>
+  <script defer src="./src/math.js"></script>
+  <script defer src="./src/main.js"></script>
+  <script defer src="./src/icons.js"></script>
+</head>
 
-      <section class="workspace" aria-label="魔方陣の図示">
-        <div class="visuals">
-          <section class="visual-panel">
-            <h2>16 × 16 の魔方陣</h2>
-            <div
-              class="board-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="魔方陣。狭い画面では左右にスクロールできます。"
-            >
-              <svg
-                id="svg-board"
-                viewBox="0 0 520 520"
-                width="520"
-                height="520"
-                role="img"
-                aria-labelledby="board-title board-description"
-              >
-                <title id="board-title">AtanMagicの魔方陣</title>
-                <desc id="board-description">
-                  選択中の行・列・対角線を青枠で、現在の分数を黄色で示します。各分数は下の一覧でも確認できます。
-                </desc>
-                <g id="board-cells"></g>
-              </svg>
-            </div>
-            <p class="board-hint">
-              青枠：選択中の並び　黄色：現在の分数<span
-                class="scroll-note" hidden
-                ><br>魔方陣は左右にスクロールできます。</span
-              >
-            </p>
-          </section>
-          <section class="visual-panel">
-            <h2 id="drawing-title">横 1行目の三角形</h2>
-            <svg
-              id="triangleBoard"
-              viewBox="0 0 520 520"
-              width="520"
-              height="520"
-              role="img"
-              aria-labelledby="triangle-title triangle-description"
-            >
-              <title id="triangle-title">直角三角形の角度を足す図</title>
-              <desc id="triangle-description">
-                分母を横の辺、分子を縦の辺として三角形を作り、角度を順に足します。
+<body>
+  <main id="contents">
+    <header class="page-header">
+      <button type="button" class="header-icon" aria-label="16個の三角形で1周するアニメーションを再生" aria-haspopup="dialog" disabled>
+        <img src="./images/apple-touch-icon.png?2026.05.01" width="40" height="40" alt="">
+      </button>
+      <h1><a id="page-title">AtanMagicの性質の図示</a></h1>
+      <span id="version-info">LOCAL</span>
+    </header>
+    <p class="intro">分数を三角形に。16個の角度を足すと、ちょうど1周。</p>
+    <noscript>
+      <p class="notice">
+        このツールを使うには、JavaScriptを有効にしてください。
+      </p>
+    </noscript>
+    <p id="error-message" class="notice" role="alert" hidden></p>
+
+    <section class="workspace" aria-label="魔方陣の図示">
+      <div class="visuals">
+        <section class="visual-panel">
+          <h2>16 × 16 の魔方陣</h2>
+          <div class="board-scroll" tabindex="0" role="region" aria-label="魔方陣。狭い画面では左右にスクロールできます。">
+            <svg id="svg-board" viewBox="0 0 520 520" width="520" height="520" role="img"
+              aria-labelledby="board-title board-description">
+              <title id="board-title">AtanMagicの魔方陣</title>
+              <desc id="board-description">
+                選択中の行・列・対角線を青枠で、現在の分数を黄色で示します。各分数は下の一覧でも確認できます。
               </desc>
-              <circle class="guide-circle" cx="260" cy="260" r="215"></circle>
-              <path class="guide-axis" d="M 25 260 H 495 M 260 25 V 495"></path>
-              <g id="result"></g>
-              <circle cx="260" cy="260" r="3" fill="#000055"></circle>
+              <g id="board-cells"></g>
             </svg>
-            <div class="angle-summary">
-              <span
-                >角度の合計 <strong id="angle-total">0.000000°</strong></span
-              >
-              <span id="pi-total">0.000000 π rad</span>
-            </div>
-          </section>
-        </div>
-
-        <div class="playback-panel">
-          <div class="line-controls">
-            <label for="line-select">表示する並び</label>
-            <button id="previous-line" type="button" aria-label="前の並び">
-              前へ
-            </button>
-            <select
-              id="line-select"
-              aria-label="表示する行・列・対角線"
-            ></select>
-            <button id="next-line" type="button" aria-label="次の並び">
-              次へ
-            </button>
-            <span id="line-count"></span>
           </div>
-          <div class="progress-heading">
-            <label for="progress"
-              >並べた三角形 <strong id="step-count">0 / 16</strong></label
-            >
-            <span id="phase-info" role="status">再生して始めましょう</span>
-          </div>
-          <input
-            id="progress"
-            type="range"
-            min="0"
-            max="16"
-            step="1"
-            value="0"
-            aria-label="並べた三角形の数"
-         >
-          <div
-            class="playback-controls"
-            role="group"
-            aria-label="三角形の再生とリセット"
-          >
-            <button id="step-back" type="button">1つ戻る</button>
-            <button id="buttonPlay" class="play-button" type="button">
-              ▶ 再生
-            </button>
-            <button id="step-forward" type="button">1つ進む</button>
-            <button
-              id="first-line"
-              class="reset-button"
-              type="button"
-              aria-label="全体を最初から（横1行目に戻す）"
-              title="横1行目に戻して一時停止"
-            >
-              全体を最初から
-            </button>
-            <button
-              id="buttonReset"
-              class="reset-button"
-              type="button"
-              aria-label="選択中の並びを最初から"
-              title="選択中の並びの先頭に戻して一時停止"
-            >
-              並びを最初から
-            </button>
-          </div>
-          <div class="settings">
-            <div class="speed-controls" role="group" aria-label="再生速度">
-              <button
-                id="buttonSpeedDown"
-                type="button"
-                aria-label="速度を下げる"
-              >
-                −
-              </button>
-              <output id="speed-info" aria-live="polite">速度 2 / 9</output>
-              <button
-                id="buttonSpeedUp"
-                type="button"
-                aria-label="速度を上げる"
-              >
-                ＋
-              </button>
-            </div>
-            <label
-              ><input id="options-omit" type="checkbox" checked>
-              回転省略</label
-            >
-            <label
-              ><input id="options-colorful" type="checkbox" checked>
-              カラフル</label
-            >
-            <label
-              ><input id="options-auto" type="checkbox" checked>
-              次の並びへ自動で進む</label
-            >
-          </div>
-          <p class="control-note">
-            「全体を最初から」は横1行目へ戻ります。「並びを最初から」は選択中の並びをリセットします。
+          <p class="board-hint">
+            青枠：選択中の並び　黄色：現在の分数<span class="scroll-note" hidden><br>魔方陣は左右にスクロールできます。</span>
           </p>
-        </div>
-
-        <details class="fraction-details">
-          <summary>選択中の16個の分数と角度</summary>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">順番</th>
-                  <th scope="col">位置</th>
-                  <th scope="col">分数</th>
-                  <th scope="col">角度</th>
-                  <th scope="col">合計</th>
-                </tr>
-              </thead>
-              <tbody id="fraction-list"></tbody>
-            </table>
+        </section>
+        <section class="visual-panel">
+          <h2 id="drawing-title">横 1行目の三角形</h2>
+          <svg id="triangleBoard" viewBox="0 0 520 520" width="520" height="520" role="img"
+            aria-labelledby="triangle-title triangle-description">
+            <title id="triangle-title">直角三角形の角度を足す図</title>
+            <desc id="triangle-description">
+              分母を横の辺、分子を縦の辺として三角形を作り、角度を順に足します。
+            </desc>
+            <circle class="guide-circle" cx="260" cy="260" r="215"></circle>
+            <path class="guide-axis" d="M 25 260 H 495 M 260 25 V 495"></path>
+            <g id="result"></g>
+            <circle cx="260" cy="260" r="3" fill="#000055"></circle>
+          </svg>
+          <div class="angle-summary">
+            <span>角度の合計 <strong id="angle-total">0.000000°</strong></span>
+            <span id="pi-total">0.000000 π rad</span>
           </div>
-          <p class="control-note">角度の表示は小数点以下6桁に丸めています。</p>
-        </details>
-        <p id="validation-info" class="validation-info"></p>
-      </section>
+        </section>
+      </div>
 
-      <section class="explanation">
-        <h2>これは何？</h2>
-        <p>
-          <a href="https://x.com/toku51n" target="_blank" rel="noopener noreferrer">TokusiNさん (@toku51n)</a
-          >が作成した魔方陣の性質の一部を図示したものです。
-          1～512を重複なく1回ずつ使った、256個の既約真分数が並んでいます。
-        </p>
-        <p>
-          分数 <var>a</var> / <var>b</var> から、横の辺が <var>b</var>、縦の辺が
-          <var>a</var> の直角三角形を作ると、原点の角度は
-          <strong>atan(<var>a</var> / <var>b</var>)</strong> になります。
-          横16行・縦16列・2本の対角線のどれを選んでも、16個の角度の和が<strong>360度（2πラジアン）</strong>になります。
-          全34通りでちょうど1周することを、<a href="https://github.com/tatt61880/AtanMagic#開発と確認" target="_blank" rel="noopener noreferrer">整数だけを使った計算</a>でも確かめています。
-        </p>
-        <p>
-          「回転省略」をオフにすると、分母、分子、回転の順に三角形を確認できます。オンでは、三角形を回転後の位置に直接並べます。
-        </p>
-        <p class="source-links">
-          出典：<a href="https://x.com/toku51n/status/1533401499983749121" target="_blank" rel="noopener noreferrer"
-            >元の投稿</a
-          >
-          ／
-          <a href="https://x.com/toku51n/status/1533631580450615297" target="_blank" rel="noopener noreferrer"
-            >関連する投稿</a
-          >
-          ／
-          <a href="https://github.com/TokusiN/AtanMagic/blob/main/data.txt" target="_blank" rel="noopener noreferrer"
-            >公開されている生データ</a
-          >
-        </p>
-      </section>
-
-      <details class="shortcuts">
-        <summary>ショートカットキー</summary>
-        <dl>
-          <dt><kbd>Space</kbd></dt>
-          <dd>再生・一時停止</dd>
-          <dt><kbd>R</kbd></dt>
-          <dd>選択中の並びを最初から</dd>
-          <dt><kbd>←</kbd> / <kbd>→</kbd></dt>
-          <dd>1つ戻る・1つ進む</dd>
-          <dt><kbd>Shift</kbd> + <kbd>↓</kbd> / <kbd>↑</kbd></dt>
-          <dd>速度を下げる・上げる</dd>
-        </dl>
-        <p class="control-note">
-          ボタンや入力欄などを操作中は、各項目の標準のキー操作を優先します。
-        </p>
-      </details>
-
-      <footer aria-labelledby="author-heading">
-        <h2 id="author-heading">このツールの作者</h2>
-        <div class="profile">
-          <button type="button" class="profile-icon" aria-label="Tattの隠し芸を再生" aria-haspopup="dialog" disabled>
-            <img src="./images/tatt61880.png" width="56" height="56" alt="">
+      <div class="playback-panel">
+        <div class="line-controls">
+          <label for="line-select">表示する並び</label>
+          <button id="previous-line" type="button" aria-label="前の並び">
+            前へ
           </button>
-          <p class="profile-name">Tatt<wbr>（たっと）</p>
-
-          <ul class="profile-links">
-            <li>
-              <a class="account" target="_blank" rel="me noopener noreferrer" href="https://x.com/tatt61880">
-                <img src="./images/x.svg" alt="X (Twitter)" title="X (Twitter)">
-                <span>@tatt61880</span>
-              </a>
-            </li>
-            <li>
-              <a class="account" target="_blank" rel="me noopener noreferrer" href="https://bsky.app/profile/tatt61880.bsky.social">
-                <img src="./images/bluesky.svg" alt="Bluesky" title="Bluesky">
-                <span>@tatt61880.<wbr>bsky.social</span>
-              </a>
-            </li>
-            <li>
-              <a class="account" target="_blank" rel="me noopener noreferrer" href="https://github.com/tatt61880">
-                <img src="./images/github.svg" alt="GitHub" title="GitHub">
-                <span>tatt61880</span>
-              </a>
-              <a target="_blank" rel="noopener noreferrer" href="https://github.com/tatt61880/AtanMagic"><span>tatt61880/<wbr>AtanMagic</span></a>
-              <a target="_blank" rel="noopener noreferrer" href="https://tatt61880.github.io/">Pagesトップ</a>
-            </li>
-          </ul>
+          <select id="line-select" aria-label="表示する行・列・対角線"></select>
+          <button id="next-line" type="button" aria-label="次の並び">
+            次へ
+          </button>
+          <span id="line-count"></span>
         </div>
-      </footer>
-    </main>
-    <dialog id="icon-animation" aria-label="選んだ並びの16個の三角形が順に開き、最後の辺と最初の辺の向きがそろう">
-      <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
-    </dialog>
-  </body>
+        <div class="progress-heading">
+          <label for="progress">並べた三角形 <strong id="step-count">0 / 16</strong></label>
+          <span id="phase-info" role="status">再生して始めましょう</span>
+        </div>
+        <input id="progress" type="range" min="0" max="16" step="1" value="0" aria-label="並べた三角形の数">
+        <div class="playback-controls" role="group" aria-label="三角形の再生とリセット">
+          <button id="step-back" type="button">1つ戻る</button>
+          <button id="buttonPlay" class="play-button" type="button">
+            ▶ 再生
+          </button>
+          <button id="step-forward" type="button">1つ進む</button>
+          <button id="first-line" class="reset-button" type="button" aria-label="全体を最初から（横1行目に戻す）" title="横1行目に戻して一時停止">
+            全体を最初から
+          </button>
+          <button id="buttonReset" class="reset-button" type="button" aria-label="選択中の並びを最初から"
+            title="選択中の並びの先頭に戻して一時停止">
+            並びを最初から
+          </button>
+        </div>
+        <div class="settings">
+          <div class="speed-controls" role="group" aria-label="再生速度">
+            <button id="buttonSpeedDown" type="button" aria-label="速度を下げる">
+              −
+            </button>
+            <output id="speed-info" aria-live="polite">速度 2 / 9</output>
+            <button id="buttonSpeedUp" type="button" aria-label="速度を上げる">
+              ＋
+            </button>
+          </div>
+          <label><input id="options-omit" type="checkbox" checked>
+            回転省略</label>
+          <label><input id="options-colorful" type="checkbox" checked>
+            カラフル</label>
+          <label><input id="options-auto" type="checkbox" checked>
+            次の並びへ自動で進む</label>
+        </div>
+        <p class="control-note">
+          「全体を最初から」は横1行目へ戻ります。「並びを最初から」は選択中の並びをリセットします。
+        </p>
+      </div>
+
+      <details class="fraction-details">
+        <summary>選択中の16個の分数と角度</summary>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">順番</th>
+                <th scope="col">位置</th>
+                <th scope="col">分数</th>
+                <th scope="col">角度</th>
+                <th scope="col">合計</th>
+              </tr>
+            </thead>
+            <tbody id="fraction-list"></tbody>
+          </table>
+        </div>
+        <p class="control-note">角度の表示は小数点以下6桁に丸めています。</p>
+      </details>
+      <p id="validation-info" class="validation-info"></p>
+    </section>
+
+    <section class="explanation">
+      <h2>これは何？</h2>
+      <p>
+        <a href="https://x.com/toku51n" target="_blank" rel="noopener noreferrer">TokusiNさん
+          (@toku51n)</a>が作成した魔方陣の性質の一部を図示したものです。
+        1～512を重複なく1回ずつ使った、256個の既約真分数が並んでいます。
+      </p>
+      <p>
+        分数 <var>a</var> / <var>b</var> から、横の辺が <var>b</var>、縦の辺が
+        <var>a</var> の直角三角形を作ると、原点の角度は
+        <strong>atan(<var>a</var> / <var>b</var>)</strong> になります。
+        横16行・縦16列・2本の対角線のどれを選んでも、16個の角度の和が<strong>360度（2πラジアン）</strong>になります。
+        全34通りでちょうど1周することを、<a href="https://github.com/tatt61880/AtanMagic#開発と確認" target="_blank"
+          rel="noopener noreferrer">整数だけを使った計算</a>でも確かめています。
+      </p>
+      <p>
+        「回転省略」をオフにすると、分母、分子、回転の順に三角形を確認できます。オンでは、三角形を回転後の位置に直接並べます。
+      </p>
+      <p class="source-links">
+        出典：<a href="https://x.com/toku51n/status/1533401499983749121" target="_blank" rel="noopener noreferrer">元の投稿</a>
+        ／
+        <a href="https://x.com/toku51n/status/1533631580450615297" target="_blank" rel="noopener noreferrer">関連する投稿</a>
+        ／
+        <a href="https://github.com/TokusiN/AtanMagic/blob/main/data.txt" target="_blank"
+          rel="noopener noreferrer">公開されている生データ</a>
+      </p>
+    </section>
+
+    <details class="shortcuts">
+      <summary>ショートカットキー</summary>
+      <dl>
+        <dt><kbd>Space</kbd></dt>
+        <dd>再生・一時停止</dd>
+        <dt><kbd>R</kbd></dt>
+        <dd>選択中の並びを最初から</dd>
+        <dt><kbd>←</kbd> / <kbd>→</kbd></dt>
+        <dd>1つ戻る・1つ進む</dd>
+        <dt><kbd>Shift</kbd> + <kbd>↓</kbd> / <kbd>↑</kbd></dt>
+        <dd>速度を下げる・上げる</dd>
+      </dl>
+      <p class="control-note">
+        ボタンや入力欄などを操作中は、各項目の標準のキー操作を優先します。
+      </p>
+    </details>
+
+    <footer aria-labelledby="author-heading">
+      <h2 id="author-heading">このツールの作者</h2>
+      <div class="profile">
+        <button type="button" class="profile-icon" aria-label="Tattの隠し芸を再生" aria-haspopup="dialog" disabled>
+          <img src="./images/tatt61880.png" width="56" height="56" alt="">
+        </button>
+        <p class="profile-name">Tatt<wbr>（たっと）</p>
+
+        <ul class="profile-links">
+          <li>
+            <a class="account" target="_blank" rel="me noopener noreferrer" href="https://x.com/tatt61880">
+              <img src="./images/x.svg" alt="X (Twitter)" title="X (Twitter)">
+              <span>@tatt61880</span>
+            </a>
+          </li>
+          <li>
+            <a class="account" target="_blank" rel="me noopener noreferrer"
+              href="https://bsky.app/profile/tatt61880.bsky.social">
+              <img src="./images/bluesky.svg" alt="Bluesky" title="Bluesky">
+              <span>@tatt61880.<wbr>bsky.social</span>
+            </a>
+          </li>
+          <li>
+            <a class="account" target="_blank" rel="me noopener noreferrer" href="https://github.com/tatt61880">
+              <img src="./images/github.svg" alt="GitHub" title="GitHub">
+              <span>tatt61880</span>
+            </a>
+            <a target="_blank" rel="noopener noreferrer"
+              href="https://github.com/tatt61880/AtanMagic"><span>tatt61880/<wbr>AtanMagic</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://tatt61880.github.io/">Pagesトップ</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+  <dialog id="icon-animation" aria-label="選んだ並びの16個の三角形が順に開き、最後の辺と最初の辺の向きがそろう">
+    <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
+  </dialog>
+</body>
+
 </html>
