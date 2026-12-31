@@ -15,10 +15,6 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-}
-
 button,
 select,
 input {
@@ -68,9 +64,12 @@ p {
 #contents {
   max-width: 1180px;
   min-height: 100vh;
-  padding: 0 24px;
   margin: 0 auto;
   background-color: #ffffff;
+}
+
+main {
+  padding-inline: 24px;
 }
 
 .page-header {
@@ -82,7 +81,6 @@ p {
   gap: 0 6px;
   align-items: center;
   padding: 1px;
-  margin-inline: -24px;
   background-color: #c0cbff;
 }
 
@@ -472,10 +470,6 @@ kbd {
   border-radius: 4px;
 }
 
-footer {
-  margin-inline: -24px;
-}
-
 #author-heading {
   padding: 8px 12px;
   margin: 18px 0 0;
@@ -600,13 +594,8 @@ button:where(:hover):not(:disabled) {
 }
 
 @media (width <= 760px) {
-  #contents {
-    padding: 0 12px;
-  }
-
-  .page-header,
-  footer {
-    margin-inline: -12px;
+  main {
+    padding-inline: 12px;
   }
 
   .intro {

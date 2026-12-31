@@ -23,21 +23,21 @@
   <script defer src="./src/icons.js"></script>
 </head>
 
-<body>
-  <main id="contents">
-    <header class="page-header">
-      <button type="button" class="header-icon" aria-label="16個の三角形で1周するアニメーションを再生" aria-haspopup="dialog" disabled>
-        <img src="./images/apple-touch-icon.png?2026.05.01" width="40" height="40" alt="">
-      </button>
-      <h1><a id="page-title">AtanMagicの性質の図示</a></h1>
-      <span id="version-info">LOCAL</span>
-    </header>
-    <nav class="breadcrumbs" aria-label="パンくず">
-      <ol>
-        <li><a href="https://tatt61880.github.io/">トップ</a></li>
-        <li><span aria-current="page">AtanMagic</span></li>
-      </ol>
-    </nav>
+<body id="contents">
+  <header class="page-header">
+    <button type="button" class="header-icon" aria-label="16個の三角形で1周するアニメーションを再生" aria-haspopup="dialog" disabled>
+      <img src="./images/apple-touch-icon.png?2026.05.01" width="40" height="40" alt="">
+    </button>
+    <h1><a id="page-title">AtanMagicの性質の図示</a></h1>
+    <span id="version-info">LOCAL</span>
+  </header>
+  <nav class="breadcrumbs" aria-label="パンくず">
+    <ol>
+      <li><a href="https://tatt61880.github.io/">トップ</a></li>
+      <li><span aria-current="page">AtanMagic</span></li>
+    </ol>
+  </nav>
+  <main>
     <p class="intro">分数を三角形に。16個の角度を足すと、ちょうど1周。</p>
     <noscript>
       <p class="notice">
@@ -202,41 +202,40 @@
         ボタンや入力欄などを操作中は、各項目の標準のキー操作を優先します。
       </p>
     </details>
-
-    <footer aria-labelledby="author-heading">
-      <h2 id="author-heading">このツールの作者</h2>
-      <div class="profile">
-        <button type="button" class="profile-icon" aria-label="Tattの隠し芸を再生" aria-haspopup="dialog" disabled>
-          <img src="./images/tatt61880.png" width="100" height="100" alt="">
-        </button>
-        <p class="profile-name">Tatt<wbr>（たっと）</p>
-
-        <ul class="profile-links">
-          <li>
-            <a class="account" target="_blank" rel="me noopener noreferrer" href="https://x.com/tatt61880">
-              <img src="./images/social/x.svg" alt="X (Twitter)" title="X (Twitter)">
-              <span>@tatt61880</span>
-            </a>
-          </li>
-          <li>
-            <a class="account" target="_blank" rel="me noopener noreferrer"
-              href="https://bsky.app/profile/tatt61880.bsky.social">
-              <img src="./images/social/bluesky.svg" alt="Bluesky" title="Bluesky">
-              <span>@tatt61880.<wbr>bsky.social</span>
-            </a>
-          </li>
-          <li>
-            <a class="account" target="_blank" rel="me noopener noreferrer" href="https://github.com/tatt61880">
-              <img src="./images/social/github.svg" alt="GitHub" title="GitHub">
-              <span>tatt61880</span>
-            </a>
-            <a target="_blank" rel="noopener noreferrer"
-              href="https://github.com/tatt61880/AtanMagic"><span>tatt61880/<wbr>AtanMagic</span></a>
-          </li>
-        </ul>
-      </div>
-    </footer>
   </main>
+  <footer aria-labelledby="author-heading">
+    <h2 id="author-heading">このツールの作者</h2>
+    <div class="profile">
+      <button type="button" class="profile-icon" aria-label="Tattの隠し芸を再生" aria-haspopup="dialog" disabled>
+        <img src="./images/tatt61880.png" width="100" height="100" alt="">
+      </button>
+      <p class="profile-name">Tatt<wbr>（たっと）</p>
+
+      <ul class="profile-links">
+        <li>
+          <a class="account" target="_blank" rel="me noopener noreferrer" href="https://x.com/tatt61880">
+            <img src="./images/social/x.svg" alt="X (Twitter)" title="X (Twitter)">
+            <span>@tatt61880</span>
+          </a>
+        </li>
+        <li>
+          <a class="account" target="_blank" rel="me noopener noreferrer"
+            href="https://bsky.app/profile/tatt61880.bsky.social">
+            <img src="./images/social/bluesky.svg" alt="Bluesky" title="Bluesky">
+            <span>@tatt61880.<wbr>bsky.social</span>
+          </a>
+        </li>
+        <li>
+          <a class="account" target="_blank" rel="me noopener noreferrer" href="https://github.com/tatt61880">
+            <img src="./images/social/github.svg" alt="GitHub" title="GitHub">
+            <span>tatt61880</span>
+          </a>
+          <a target="_blank" rel="noopener noreferrer"
+            href="https://github.com/tatt61880/AtanMagic"><span>tatt61880/<wbr>AtanMagic</span></a>
+        </li>
+      </ul>
+    </div>
+  </footer>
   <dialog id="icon-animation" aria-label="選んだ並びの16個の三角形が順に開き、最後の辺と最初の辺の向きがそろう">
     <button type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
   </dialog>
