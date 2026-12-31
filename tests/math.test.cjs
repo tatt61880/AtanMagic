@@ -1,11 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {
-  dataStr,
-  parseData,
-  createLines,
-  sumAngles,
-} = require('../src/math.js');
+const { dataStr, parseData, createLines, sumAngles } = require('../src/math.js');
 
 test('1～512を一度ずつ使った16×16の既約真分数', () => {
   const rows = parseData(dataStr);
@@ -17,7 +12,7 @@ test('1～512を一度ずつ使った16×16の既約真分数', () => {
     .sort((a, b) => a - b);
   assert.deepEqual(
     numbers,
-    Array.from({ length: 512 }, (_, i) => i + 1)
+    Array.from({ length: 512 }, (_, i) => i + 1),
   );
 });
 
@@ -41,16 +36,16 @@ test('横16・縦16・対角線2本を正しい順序で選ぶ', () => {
     assert.deepEqual(lines[i].fractions, rows[i]);
     assert.deepEqual(
       lines[16 + i].fractions,
-      rows.map((row) => row[i])
+      rows.map((row) => row[i]),
     );
   }
   assert.deepEqual(
     lines[32].fractions,
-    rows.map((row, i) => row[i])
+    rows.map((row, i) => row[i]),
   );
   assert.deepEqual(
     lines[33].fractions,
-    rows.map((row, i) => row[15 - i])
+    rows.map((row, i) => row[15 - i]),
   );
 });
 

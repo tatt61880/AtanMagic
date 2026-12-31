@@ -34,7 +34,7 @@ jobs:
       - name: Run linters
         run: npm run lint:check
 
-      - name: Verify all 34 lines
+      - name: Run tests
         run: npm test
 
       # 配信用に dist を作る（ソースはそのまま）
